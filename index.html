@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yunju Cho · E-Portfolio · Summer 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F4EE;
+  --card:#FDFCF8;
+  --ink:#1C2229;
+  --muted:#5B6068;
+  --rule:#D9D5C9;
+  --rule-dark:#B9B4A4;
+  --navy:#233F5C;
+  --green:#1E6B4F;
+  --red:#A03A2C;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+.frame{max-width:1180px;margin:0 auto;padding:0 24px}
+.layout{display:grid;grid-template-columns:212px 1fr;gap:56px;align-items:start}
+
+/* ---------- left rail ---------- */
+.rail{position:sticky;top:32px;padding-top:48px}
+.rail .brand{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:2px solid var(--ink);padding-top:10px;margin-bottom:34px}
+.rail nav a{display:block;text-decoration:none;color:var(--muted);font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--rule);line-height:1.4}
+.rail nav a b{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.12em;color:var(--rule-dark);margin-bottom:1px}
+.rail nav a:hover{color:var(--ink)}
+.rail nav a:hover b{color:var(--green)}
+.rail .aboutnote{margin-top:36px;font-size:12px;color:var(--muted);line-height:1.7}
+.rail .aboutnote .lg-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+
+/* ---------- masthead ---------- */
+header.mast{padding:56px 0 0}
+.mast .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.mast h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:-.01em;max-width:19ch}
+.mast .dek{max-width:62ch;margin-top:20px;font-size:17px;color:var(--muted)}
+.mast .dek em{font-style:normal;color:var(--ink)}
+.idline{display:flex;flex-wrap:wrap;gap:24px;margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.idline span b{color:var(--ink);font-weight:500}
+
+/* tearsheet strip */
+.tear{margin-top:40px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule-dark);display:grid;grid-template-columns:repeat(4,1fr)}
+.tear .cell{padding:18px 18px 16px;border-right:1px solid var(--rule)}
+.tear .cell:last-child{border-right:none}
+.tear .num{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.tear .num small{font-size:14px;font-weight:500;color:var(--muted)}
+.tear .lab{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.tear .src{font-family:var(--mono);font-size:10px;color:var(--rule-dark);margin-top:7px;letter-spacing:.04em}
+
+/* ---------- sections ---------- */
+section{padding-top:84px}
+.sec-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:30px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sec-head .no{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--green)}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:-.005em}
+.sec-head .req{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--rule-dark)}
+.lede{font-size:16.5px;max-width:66ch;color:var(--ink);margin-bottom:8px}
+.note{font-size:13.5px;color:var(--muted);max-width:66ch}
+
+h3{font-family:var(--serif);font-weight:600;font-size:19px;margin:34px 0 10px}
+p+p{margin-top:12px}
+.body-copy{max-width:70ch}
+.body-copy p{margin-bottom:12px}
+
+/* data tables */
+table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:13.5px}
+th{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.mono,th.mono{font-family:var(--mono);font-size:12.5px}
+td .pos{color:var(--green);font-weight:600}
+td .neg{color:var(--red);font-weight:600}
+.tbl-cap{font-family:var(--mono);font-size:10.5px;color:var(--rule-dark);letter-spacing:.05em;margin-bottom:18px}
+
+/* callout */
+.honest{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--red);padding:16px 20px;margin:22px 0;max-width:70ch;font-size:14.5px}
+.honest .h-tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px}
+
+/* ---------- STAR cards ---------- */
+.star{background:var(--card);border:1px solid var(--rule);margin-bottom:26px}
+.star-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;padding:16px 22px 12px;border-bottom:1px solid var(--rule)}
+.star-top .q{font-family:var(--serif);font-size:18.5px;font-weight:600}
+.star-top .fw{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:#E8EBEF;border:1px solid #CDD4DC;padding:2px 8px 3px;border-radius:3px}
+.star-grid{display:grid;grid-template-columns:92px 1fr}
+.star-grid .k{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--muted);padding:14px 0 0 22px;text-transform:uppercase}
+.star-grid .v{padding:12px 22px 12px 8px;font-size:14.5px;border-bottom:1px solid var(--rule)}
+.star-grid .k{border-bottom:1px solid var(--rule)}
+.star-grid .k:last-of-type,.star-grid .v:last-of-type{border-bottom:none}
+.star-grid .v b{font-weight:600}
+
+/* ---------- roadmap ---------- */
+.road{margin-top:26px;border-left:2px solid var(--ink);padding-left:0}
+.q-block{position:relative;padding:0 0 34px 34px}
+.q-block::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--paper);border:2.5px solid var(--green);border-radius:50%}
+.q-block .q-tag{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.q-block h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:5px 0 7px}
+.q-block p{font-size:14.5px;max-width:64ch;color:var(--ink)}
+.q-block .kpi{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px;display:block}
+.q-block .kpi b{color:var(--ink);font-weight:600}
+
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 8px}
+.exp .card{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--green);padding:18px 18px 16px}
+.exp .card .e-no{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.exp .card h4{font-family:var(--serif);font-size:17.5px;font-weight:600;margin:6px 0 8px;line-height:1.3}
+.exp .card p{font-size:13.5px;color:var(--ink)}
+.exp .card .test{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule);font-size:12.5px;color:var(--muted)}
+.exp .card .test b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8F651E;display:block;margin-bottom:3px}
+
+.envs{margin-top:26px}
+.envs table td:first-child{font-weight:600;width:38%}
+
+/* footer */
+footer{margin-top:96px;border-top:2px solid var(--ink);padding:20px 0 60px;font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 28px}
+
+/* responsive */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .rail{position:static;padding-top:36px}
+  .rail nav{display:flex;flex-wrap:wrap;gap:0 22px}
+  .rail nav a{border-bottom:none}
+  .rail .aboutnote{display:none}
+  .tear{grid-template-columns:1fr 1fr}
+  .tear .cell:nth-child(2n){border-right:none}
+  .tear .cell{border-bottom:1px solid var(--rule)}
+  .exp{grid-template-columns:1fr}
+  .sec-head .req{display:none}
+  .star-grid{grid-template-columns:1fr}
+  .star-grid .k{padding:12px 22px 0;border-bottom:none}
+  .star-grid .v{padding:4px 22px 12px}
+}
+@media print{
+  .rail nav{display:none}
+  body{background:#fff}
+  section{padding-top:44px}
+}
+</style>
+</head>
+<body>
+
+<div class="frame">
+<div class="layout">
+
+<!-- ============ LEFT RAIL ============ -->
+<aside class="rail">
+  <div class="brand">E-Portfolio<br>Summer 2026</div>
+  <nav aria-label="Sections">
+    <a href="#showcase"><b>Section 01</b>Mastery &amp; Legacy Project Showcase</a>
+    <a href="#stories"><b>Section 02</b>Behavioral Agility &amp; Resilience Story Bank</a>
+    <a href="#plan"><b>Section 03</b>Strategic 1-Year Career Plan</a>
+  </nav>
+  <div class="aboutnote">
+    <div class="lg-title">About the numbers</div>
+    <p>Every figure on this page traces back to a worklog entry, git history, or a shipped deliverable. Results that came back null are reported as null.</p>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main>
+
+<header class="mast">
+  <div class="kicker">Career Development · Final E-Portfolio · Summer 2026</div>
+  <h1>Every number on this page has a source.</h1>
+  <p class="dek">I spent the summer at a finance/AI startup building an AI-assisted monitoring framework for a ~200-name equity basket. This portfolio applies the same discipline to my own record: <em>every claim traces back to a worklog, git history, or a shipped deliverable, and the results that came back null are reported as null.</em></p>
+  <div class="idline">
+    <span><b>Yunju Cho</b> · APAN5995</span>
+    <span>Internship: <b>AI-native investment research startup</b>, Summer 2026</span>
+    <span>Target: <b>U.S. buy-side equity research</b></span>
+  </div>
+
+  <div class="tear" role="table" aria-label="Internship summary statistics">
+    <div class="cell">
+      <div class="num">~200</div>
+      <div class="lab">names in the live factor universe I helped monitor</div>
+      <div class="src">SRC: factor-risk backbone, top-200 HK</div>
+    </div>
+    <div class="cell">
+      <div class="num">&minus;43<small>%</small></div>
+      <div class="lab">analysis-pipeline cost after my rebuild</div>
+      <div class="src">SRC: worklog 2026-08-14</div>
+    </div>
+    <div class="cell">
+      <div class="num">8</div>
+      <div class="lab">companies taken through full single-name deep dives</div>
+      <div class="src">SRC: project + demo deliverables</div>
+    </div>
+    <div class="cell">
+      <div class="num">12<small>/12</small></div>
+      <div class="lab">synergy confidence intervals containing zero, reported plainly as a null result</div>
+      <div class="src">SRC: co-authored research paper</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================================================================ -->
+<section id="showcase">
+  <div class="sec-head">
+    <span class="no">SECTION 01</span>
+    <h2>Mastery &amp; Legacy Project Showcase</h2>
+    <span class="req">REQ: PROBLEM · ROLE &amp; ACTIONS · MEASURABLE IMPACT</span>
+  </div>
+
+  <p class="lede">Case study: an AI-assisted basket monitoring framework covering factor exposure, attribution, and risk decomposition across a ~200-name Hong Kong equity universe, wired to run on a schedule instead of on a person.</p>
+
+  <div class="body-copy">
+    <h3>The problem</h3>
+    <p>A small research team cannot fundamentally cover two hundred names. Before this project, monitoring the basket meant someone manually re-running analysis whenever they remembered to, and the pipeline itself was expensive enough that simply running it more often was not a real option. The goal I was given was simple to state and annoying to execute: make basket-level risk visible continuously, and make the pipeline cheap enough that continuous is affordable.</p>
+
+    <h3>My role and what I actually did</h3>
+    <p>I owned the factor-risk backbone end to end. In practice, that meant four modules for factor exposure, return attribution, and risk decomposition (internally M4 through M7), built in Python on top of a Fama-French-style factor model, plus the automation layer around them.</p>
+    <p>Three things I would point a recruiter to:</p>
+    <p><b>1 · From manual to scheduled in three days.</b> I registered 9 reusable analysis skills and moved the whole run from hand-dispatched to scheduled auto-dispatch. The framework now produces risk output whether or not anyone remembers to ask for it.</p>
+    <p><b>2 · Made the pipeline affordable.</b> I rebuilt the analysis pipeline and cut cost by 43%, runtime by 35%, and token usage by 53%. Separately, I cleaned the repo from 257MB down to 4.1MB (a 98% reduction) so that whoever inherits it can actually maintain it. This is the legacy part: it keeps running after I'm gone.</p>
+    <p><b>3 · Validated the model before trusting it.</b> I benchmarked the factor model on single names before letting it flag risk on two hundred of them. Moving from CAPM to a three-factor specification lifted explanatory power materially:</p>
+
+    <table>
+      <thead><tr><th>Name</th><th class="mono">CAPM R²</th><th class="mono">FF3 R²</th><th>Read</th></tr></thead>
+      <tbody>
+        <tr><td>NVDA</td><td class="mono">0.45</td><td class="mono"><span class="pos">0.70</span></td><td>Growth and size loadings matter; market beta alone misses them</td></tr>
+        <tr><td>JNJ</td><td class="mono">0.15</td><td class="mono"><span class="pos">0.40</span></td><td>Defensive names are driven mostly by non-market factors</td></tr>
+        <tr><td>XOM</td><td class="mono">0.08</td><td class="mono"><span class="pos">0.31</span></td><td>Energy barely loads on market beta at all</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap">SRC: final project · 5 Python scripts, 11-slide deck, written report, 6 charts, 5 summary CSVs</div>
+
+    <h3>Measurable impact</h3>
+    <p>The framework's first real catch: attribution surfaced the <b>Growth factor as a &minus;14.27% drag</b> on basket performance. That gave the team a concentration they could see and size, rather than a vague sense that growth had been rough. I would call these <b>risk flags generated</b> rather than "alerts reviewed," because the system produces flags from attribution; it is not a news feed someone watches. That framing distinction matters to me more than the bigger-sounding claim.</p>
+    <p>The same stack carried real analyst work: a four-method Hyatt valuation converging on $75.47 against a $71 market price at a 9.86% WACC ("approximately fairly valued, limited margin of safety"), a four-name credit-transmission demo built as a winners-and-losers pair for an institutional client, and an ECM secondaries event study in which PE-sponsor deals won 69% of the time at +20 days while mixed-seller deals priced at a 17.8% discount. Cadence across the summer: 37 commits.</p>
+
+    <div class="honest">
+      <span class="h-tag">What didn't work, on the record</span>
+      NVDA showed in-sample alpha of 3.11% per month (p=0.007). Out of sample, nothing survived. I reported it as a clean demonstration of alpha decay rather than a discovery. Same policy in the co-authored prediction-market research paper: all 12 of 12 data-synergy confidence intervals contained zero, and the paper says so in the abstract. A monitoring framework you can trust is built by people who report nulls.
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section id="stories">
+  <div class="sec-head">
+    <span class="no">SECTION 02</span>
+    <h2>Behavioral Agility &amp; Resilience Story Bank</h2>
+    <span class="req">REQ: 5 STAR ANECDOTES · COURSE FRAMEWORKS APPLIED</span>
+  </div>
+  <p class="lede">Five interview-ready anecdotes. Each one maps to a required course framework, and each Result is a number I can defend.</p>
+
+  <!-- STAR 1 -->
+  <div class="star">
+    <div class="star-top">
+      <span class="q">"What is your greatest strength?"</span>
+      <span class="fw">Drucker · Feedback Analysis</span>
+    </div>
+    <div class="star-grid">
+      <div class="k">Situation</div><div class="v">Following Drucker's method, I wrote down expected outcomes at the start of the internship and compared them to actuals at the end. My prediction: my edge would be financial modeling.</div>
+      <div class="k">Task</div><div class="v">Let the record, not my self-image, decide what my strength actually is.</div>
+      <div class="k">Action</div><div class="v">I kept a running worklog against git history (37 commits) and checked where results consistently beat expectations versus merely met them.</div>
+      <div class="k">Result</div><div class="v">The modeling was fine, but the outlier results were all systems work: pipeline cost down <b>43%</b>, a manual process converted to scheduled automation in <b>3 days</b>, a repo cut by <b>98%</b>. My evidence-based strength is <b>turning one-off analysis into repeatable systems</b>. That is what I now lead with, because I can prove it, which is exactly the point of feedback analysis over generic traits.</div>
+    </div>
+  </div>
+
+  <!-- STAR 2 -->
+  <div class="star">
+    <div class="star-top">
+      <span class="q">"Describe a time you dealt with conflict."</span>
+      <span class="fw">DiSCflex · Style Flexing</span>
+    </div>
+    <div class="star-grid">
+      <div class="k">Situation</div><div class="v">Building the factor modules meant working closely with an engineer whose style was high C: precise, spec-driven, allergic to ambiguity. My default is high D: push pace, ask for things in one Slack line, iterate later. My quick asks read to him as sloppy requests, and his clarifying questions read to me as blockers. Handoffs started slipping.</div>
+      <div class="k">Task</div><div class="v">Fix the working relationship without asking him to change. He wasn't the problem; the style mismatch was.</div>
+      <div class="k">Action</div><div class="v">I flexed toward his style. Every request became a short written spec with inputs, expected outputs, and acceptance criteria. I front-loaded the precision he needed instead of making him extract it from me.</div>
+      <div class="k">Result</div><div class="v">Rework cycles on the modules dropped noticeably, and all four modules (M4 through M7) shipped into the live framework. The lesson was not to be nicer. It was that recognizing someone's DiSC style and adjusting my own communication was the cheapest fix available.</div>
+    </div>
+  </div>
+
+  <!-- STAR 3 -->
+  <div class="star">
+    <div class="star-top">
+      <span class="q">"How do you handle a fast-paced environment?"</span>
+      <span class="fw">VUCA · GRIT</span>
+    </div>
+    <div class="star-grid">
+      <div class="k">Situation</div><div class="v">A startup serving institutional clients is VUCA by default. Mid-summer, a credit-transmission demo for a major European asset manager landed on my desk with a compressed timeline and a genuinely ambiguous scope. "Show how a chemical-sector shock transmits across credits" is a direction, not a spec.</div>
+      <div class="k">Task</div><div class="v">Deliver something an institutional client could actually use, on a deadline that didn't allow a full build.</div>
+      <div class="k">Action</div><div class="v">GRIT in practice. <b>Growth:</b> I treated the ambiguity as the assignment and defined the frame myself, a four-name winners-and-losers pair (DOW, LYB, Akzo, INEOS). <b>Initiative:</b> I cut scope to the smallest shippable version, a spreadsheet canvas plus a written narrative. <b>Tenacity:</b> when the first structure didn't tell a clean story, I rebuilt the framing rather than shipping something muddy.</div>
+      <div class="k">Result</div><div class="v">The demo shipped on time as a two-artifact deliverable and became a reusable template for client demos. The resilience wasn't dramatic. It was refusing to let an undefined problem stay undefined.</div>
+    </div>
+  </div>
+
+  <!-- STAR 4 -->
+  <div class="star">
+    <div class="star-top">
+      <span class="q">"How do you make difficult decisions?"</span>
+      <span class="fw">Christensen · 100% Integrity</span>
+    </div>
+    <div class="star-grid">
+      <div class="k">Situation</div><div class="v">Two moments this summer where the flattering number and the honest number diverged. First, NVDA showed 3.11% monthly in-sample alpha, which annualizes to a 44% headline that would look spectacular on a slide. Second, a co-authored research paper testing whether combining two alternative datasets improved KPI forecasts.</div>
+      <div class="k">Task</div><div class="v">Decide what to report when nobody would have pushed back on the better-looking version.</div>
+      <div class="k">Action</div><div class="v">Christensen's argument is that holding your principles 100% of the time is easier than 98% of the time, because the marginal-cost logic of "just this once" is how careers rot. So the NVDA slide leads with the out-of-sample result: <b>no alpha survived</b>. And the paper states plainly that <b>12 of 12</b> synergy confidence intervals contained zero.</div>
+      <div class="k">Result</div><div class="v">Short term, less impressive slides. Long term, the only reputation worth having in research: when I say a number is real, it's real. In a career where my product is judgment, that isn't idealism. It's the asset.</div>
+    </div>
+  </div>
+
+  <!-- STAR 5 -->
+  <div class="star">
+    <div class="star-top">
+      <span class="q">"Where do you see yourself in 5 years?"</span>
+      <span class="fw">Koloc · Mastery &amp; Freedom</span>
+    </div>
+    <div class="star-grid">
+      <div class="k">Situation</div><div class="v">In five years I intend to be a U.S. buy-side equity research analyst, and specifically the AI-capable fundamental analyst: someone who covers names with real accounting depth while running a monitoring stack most analysts don't have.</div>
+      <div class="k">Task</div><div class="v">Get there through Mastery and Freedom, not title-chasing.</div>
+      <div class="k">Action</div><div class="v"><b>Mastery</b> is the craft I'm deliberately refining: accounting and valuation depth (four methods on Hyatt was a start, not an endpoint), sector-level pattern recognition, and the live-portfolio judgment that only comes from making calls with consequences. <b>Freedom</b>, in Koloc's sense, is what mastery buys: autonomy over my own coverage, being the analyst trusted to pick the names and own the call.</div>
+      <div class="k">Result</div><div class="v">The near-term steps are concrete: the three experiments in Section 03, CFA progression, and a public track record of fully sourced research notes. Five years out, the goal isn't a title. It's being the person a PM can hand ambiguity to and get a defensible answer back from.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section id="plan">
+  <div class="sec-head">
+    <span class="no">SECTION 03</span>
+    <h2>Strategic 1-Year Career Plan</h2>
+    <span class="req">REQ: 3 KOLOC EXPERIMENTS · TARGET ENVIRONMENTS (DRUCKER)</span>
+  </div>
+  <p class="lede">Koloc's argument is that a career worth having is built by running deliberate experiments, not by picking a ladder. These are my three for the next twelve months. Each one carries a hypothesis, a protocol, and a kill-or-continue criterion, because an experiment without a falsifiable test is just a wish.</p>
+
+  <div class="exp">
+    <div class="card">
+      <div class="e-no">Experiment 01 · Craft</div>
+      <h4>Publish fully sourced research notes</h4>
+      <p>One single-name note per month, public, written to buy-side standard: every figure tied to its source, every thesis paired with a falsifiable call and a review date. Universe seeded from my 8 deep-dive names and extended to U.S. mid-caps.</p>
+      <div class="test"><b>Hypothesis under test</b>Do I have the fundamental-narrative craft, or just the systems skill? Twelve notes with honest post-mortems will say.</div>
+    </div>
+    <div class="card">
+      <div class="e-no">Experiment 02 · Build</div>
+      <h4>Personal AI coverage system</h4>
+      <p>Extend the internship framework into a solo coverage stack for a 15–20 name U.S. universe: factor attribution, filing diffs, and estimate-revision flags, with the same cost discipline that cut our pipeline spend by 43% applied to my own research budget.</p>
+      <div class="test"><b>Hypothesis under test</b>Is one analyst plus a monitoring stack a durable edge, or does the maintenance cost eat the benefit? Measured in hours per week and in flags that actually changed a view.</div>
+    </div>
+    <div class="card">
+      <div class="e-no">Experiment 03 · Environment</div>
+      <h4>Test where I belong</h4>
+      <p>Drucker's question, run empirically: CFA Level I, 20 informational interviews with working U.S. buy-side analysts, and applications to 3 to 5 research seats across two distinct environment types.</p>
+      <div class="test"><b>Hypothesis under test</b>Small fundamental fund or AI-forward asset manager: which environment fits how I actually perform (written-first, systems-heavy, autonomy-seeking)?</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">Twelve-month roadmap</h3>
+  <div class="road">
+    <div class="q-block">
+      <div class="q-tag">Q3 2026 · Sep–Nov · Foundation</div>
+      <h4>Ship the first notes, register for CFA</h4>
+      <p>Notes 1 through 3 published, starting from names I already know: NVDA, Hyatt-style hospitality, one energy credit. Coverage-system skeleton running on 5 names. CFA Level I registered; first 8 informational interviews booked.</p>
+      <span class="kpi">Checkpoint: <b>3 notes live · 5-name stack running · 8 conversations done</b></span>
+    </div>
+    <div class="q-block">
+      <div class="q-tag">Q4 2026 · Dec–Feb · Depth</div>
+      <h4>Accounting depth and first post-mortems</h4>
+      <p>Notes 4 through 6, now including one full four-method valuation. First quarterly post-mortem covering which calls were wrong and why, published rather than buried. Stack expands to 10 names. CFA study at full cadence.</p>
+      <span class="kpi">Checkpoint: <b>6 notes · 1 public post-mortem · 10-name stack</b></span>
+    </div>
+    <div class="q-block">
+      <div class="q-tag">Q1 2027 · Mar–May · Exposure</div>
+      <h4>Sit CFA Level I, open the applications</h4>
+      <p>CFA Level I exam (May window). Notes 7 through 9. Remaining 12 informational interviews complete, which gives me enough of a sample to answer the environment question honestly. Applications out to the 3 to 5 target seats, portfolio and track record attached.</p>
+      <span class="kpi">Checkpoint: <b>CFA L1 sat · 20/20 interviews · applications submitted</b></span>
+    </div>
+    <div class="q-block">
+      <div class="q-tag">Q2 2027 · Jun–Aug · Verdict</div>
+      <h4>Read the results, kill or continue</h4>
+      <p>Notes 10 through 12 and the full-year post-mortem: hit rate, what the stack caught, what it missed. Each experiment gets a verdict of continue, modify, or kill, and next year's plan is written from that evidence, the same way this one was.</p>
+      <span class="kpi">Checkpoint: <b>12 notes · full-year review · Year-2 plan drafted from data</b></span>
+    </div>
+  </div>
+
+  <div class="envs">
+    <h3>Target environments: Drucker's "Where do I belong?"</h3>
+    <p class="note" style="margin-bottom:6px">Feedback analysis says I perform best written-first, with autonomy, building systems around fundamental work. That rules out some prestigious environments, which is exactly the point.</p>
+    <table>
+      <thead><tr><th>Environment</th><th>Why the fit is plausible</th><th class="mono">Fit</th></tr></thead>
+      <tbody>
+        <tr><td>Small/mid fundamental long-short fund</td><td>Analysts own names early; written memos are the product; a personal monitoring stack is a real differentiator on a 3-person team.</td><td class="mono"><span class="pos">PRIMARY</span></td></tr>
+        <tr><td>AI-forward asset manager / quantamental seat</td><td>Values exactly the hybrid I'm building: fundamental judgment plus the ability to build the tooling myself.</td><td class="mono"><span class="pos">PRIMARY</span></td></tr>
+        <tr><td>AI-native research platform (operator seat)</td><td>Where I already have evidence of fit; a strong fallback that keeps compounding both skill sets.</td><td class="mono">SECONDARY</td></tr>
+        <tr><td>Large-bank sell-side program</td><td>Strong on prestige but low on autonomy and heavy on format, a poor match for how I perform. Excluded deliberately, not by default.</td><td class="mono"><span class="neg">EXCLUDED</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <span>Yunju Cho · APAN5995 · E-Portfolio · Summer 2026</span>
+  <span>Every figure traceable to worklogs, git history, or shipped deliverables</span>
+  <span>Built as a single self-contained page · prints clean to PDF</span>
+</footer>
+
+</main>
+</div>
+</div>
+</body>
+</html>
